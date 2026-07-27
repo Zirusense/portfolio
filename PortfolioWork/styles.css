@@ -751,7 +751,17 @@ h2 em {
   font-size: 0.9rem;
   color: rgba(255, 255, 255, 0.6);
   margin-bottom: 1rem;
-  font-weight: 600;
+}
+
+.company-link {
+  color: var(--paper);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color 0.25s ease;
+}
+
+.company-link:hover {
+  color: var(--red);
 }
 
 .exp-content {

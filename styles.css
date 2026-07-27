@@ -781,6 +781,17 @@ h2 em {
   font-weight: 600;
 }
 
+.company-link {
+  color: var(--paper);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color 0.25s ease;
+}
+
+.company-link:hover {
+  color: var(--red);
+}
+
 .exp-content {
   margin: 0;
   padding-left: 1.1rem;
