@@ -147,3 +147,39 @@ lightbox.addEventListener('click', event => {
 lightbox.addEventListener('close', () => {
   lightboxContent.innerHTML = ''; // Clear media when closing lightbox to stop playback
 });
+
+// ========================================== MOBILE NAVIGATION & DROPDOWNS ==========================================
+const mobileToggle = document.querySelector('.mobile-toggle');
+const siteNav = document.querySelector('.site-nav');
+
+function closeMobileMenu() {
+  if (mobileToggle && siteNav) {
+    mobileToggle.classList.remove('is-active');
+    siteNav.classList.remove('is-open');
+    document.body.classList.remove('nav-open');
+    mobileToggle.setAttribute('aria-expanded', 'false');
+  }
+}
+
+if (mobileToggle && siteNav) {
+  mobileToggle.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const isActive = mobileToggle.classList.toggle('is-active');
+    siteNav.classList.toggle('is-open', isActive);
+    document.body.classList.toggle('nav-open', isActive);
+    mobileToggle.setAttribute('aria-expanded', isActive ? 'true' : 'false');
+  });
+
+  siteNav.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      closeMobileMenu();
+    });
+  });
+}
+
+document.addEventListener('click', (e) => {
+  if (!e.target.closest('.site-header')) {
+    closeMobileMenu();
+  }
+});
+
